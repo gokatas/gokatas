@@ -117,20 +117,6 @@ func (katas Katas) getStats(file string) error {
 }
 
 func (katas Katas) storeStats(donefile, kata string) error {
-	_, err := os.Stat(donefile)
-	if err != nil {
-		switch {
-		case errors.Is(err, fs.ErrNotExist):
-			f, err := os.Create(doneFile)
-			if err != nil {
-				return err
-			}
-			f.Close()
-		default:
-			return err
-		}
-	}
-
 	for i := range katas {
 		if katas[i].Name == kata {
 			katas[i].done = append(katas[i].done, time.Now())
@@ -138,19 +124,19 @@ func (katas Katas) storeStats(donefile, kata string) error {
 	}
 
 	stats := make(map[string][]time.Time)
-	var data []byte
 	for _, kata := range katas {
 		stats[kata.Name] = kata.done
-		data, err = json.MarshalIndent(stats, "", "  ")
-		if err != nil {
-			return err
-		}
 	}
-	if err := os.WriteFile(donefile, data, 0644); err != nil {
+	data, err := json.MarshalIndent(stats, "", "  ")
+	if err != nil {
 		return err
 	}
 
-	return nil
+	// Create the file (and its directory) if it doesn't exist yet.
+	if err := os.MkdirAll(filepath.Dir(donefile), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(donefile, data, 0644)
 }
 
 func cloneAndCount(k Kata) (lines int, err error) {

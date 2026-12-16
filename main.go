@@ -13,8 +13,6 @@ import (
 
 const reposURL = "https://api.github.com/orgs/gokatas/repos"
 
-var doneFile string
-
 func main() {
 	log.SetPrefix(os.Args[0] + ": ")
 	log.SetFlags(0)
