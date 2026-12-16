@@ -14,19 +14,8 @@ git clone https://github.com/gokatas/<kata>.git
 cd <kata>
 ```
 
-2. Read the kata and try to understand it
-
-```
-code .
-```
-
-3. Delete (some of) the kata and try to write it back
-
-```
-git diff
-```
-
-4. Track your progress to stay motivated
+2. Delete (some of) the kata and try to write it back
+3. Track your progress to stay motivated
 
 ```
 gokatas -done <kata> -sortby last -report
