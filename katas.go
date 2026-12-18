@@ -146,7 +146,20 @@ func cloneAndCount(k Kata) (lines int, err error) {
 	}
 	defer os.RemoveAll(dir)
 
-	err = exec.Command("git", "clone", k.CloneUrl, dir).Run()
+	// Retry because GitHub sometimes answers parallel clones with HTTP 503.
+	const attempts = 3
+	for i := 1; i <= attempts; i++ {
+		var out []byte
+		out, err = exec.Command("git", "clone", "--quiet", "--depth", "1", k.CloneUrl, dir).CombinedOutput()
+		if err == nil {
+			break
+		}
+		err = fmt.Errorf("git clone %s: %v: %s", k.CloneUrl, err, strings.TrimSpace(string(out)))
+		if i < attempts {
+			os.RemoveAll(dir) // clean up a partial clone before retrying
+			time.Sleep(time.Duration(i) * time.Second)
+		}
+	}
 	if err != nil {
 		return
 	}
