@@ -14,7 +14,7 @@ git clone https://github.com/gokatas/<kata>.git
 cd <kata>
 ```
 
-2. Delete (some of) the kata and try to write it back
+2. Read and then delete (some of) the kata and try to write it back
 3. Track your progress to stay motivated
 
 ```
