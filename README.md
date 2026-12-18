@@ -4,7 +4,7 @@ Go katas are small [programs](https://github.com/orgs/gokatas/repositories) mean
 go install github.com/gokatas/gokatas@latest
 ```
 
-and repeatedly do this simple practice cycle 🥋:
+and repeatedly do this simple practice cycle:
 
 1. Choose a kata
 
@@ -21,4 +21,4 @@ cd <kata>
 gokatas -done <kata> -sortby last -report
 ```
 
-It's important to practice regularly. Start by taking baby steps. After some time it will require much less will power to practice. And your programming moves will start looking simpler and smoother.
+It's important to practice regularly. Start by taking baby steps. After some time it will require much less will power to practice. And your programming moves will start looking simpler and smoother 🥋.
